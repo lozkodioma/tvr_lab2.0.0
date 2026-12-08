@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генератор випадкових жартів — JokeAPI (ЛР2)</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/rxjs@7.8.1/dist/bundles/rxjs.umd.min.js" defer></script>
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+    <header class="app-header">
+        <div class="container">
+            <h1>Генератор випадкових жартів</h1>
+            <p class="subtitle">Лабораторна робота №2 — Варіант 8 (JokeAPI + RxJS)</p>
+        </div>
+    </header>
+
+    <main class="container app-main">
+        <section class="panel" aria-label="Налаштування генерації">
+            <div class="controls-grid">
+                <div class="field">
+                    <label for="countInput">Кількість жартів (N, від 1 до 10)</label>
+                    <input type="number" id="countInput" min="1" max="10" value="3">
+                    <span class="field-error" id="countError" aria-live="polite"></span>
+                </div>
+
+                <div class="field">
+                    <label for="categorySelect">Категорія жартів</label>
+                    <select id="categorySelect">
+                        <option value="Any">Будь-яка (Any)</option>
+                        <option value="Programming">Програмування (Programming)</option>
+                        <option value="Misc">Різне (Misc)</option>
+                        <option value="Pun">Каламбури (Pun)</option>
+                        <option value="Spooky">Містика (Spooky)</option>
+                        <option value="Christmas">Різдвяні (Christmas)</option>
+                        <option value="Dark">Чорний гумор (Dark)</option>
+                    </select>
+                </div>
+
+                <div class="field field-action">
+                    <button type="button" id="generateBtn" class="btn-primary">Згенерувати</button>
+                </div>
+            </div>
+
+            <div class="auto-refresh-row">
+                <label class="checkbox-label" for="autoRefreshToggle">
+                    <input type="checkbox" id="autoRefreshToggle">
+                    <span>Автооновлення кожні 30 секунд</span>
+                </label>
+                <span id="autoRefreshStatus" class="muted-text">Вимкнено</span>
+            </div>
+        </section>
+
+        <section class="status-section" aria-live="polite">
+            <p id="statusBar" class="status-bar">Оберіть кількість жартів та натисніть «Згенерувати».</p>
+        </section>
+
+        <section aria-label="Картки жартів">
+            <div id="jokesContainer" class="jokes-grid"></div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <div class="container">
+            <p>Лозко Дмитро, КІУКІ-23-7 | Дані надаються публічним сервісом JokeAPI v2</p>
+        </div>
+    </footer>
+</body>
+
+</html>
